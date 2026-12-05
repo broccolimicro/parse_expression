@@ -120,10 +120,11 @@ struct config {
 
 struct context {
 	std::shared_ptr<config> cfg;
+	std::any data;
 	int level;
 
 	context();
-	context(std::shared_ptr<config> cfg, int level=0);
+	context(std::shared_ptr<config> cfg, int level=0, std::any data=std::any{});
 	~context();
 };
 

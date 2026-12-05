@@ -68,7 +68,7 @@ void expression::expectLiteral(tokenizer &tokens, context ctx, std::vector<int> 
 		}
 
 		for (int arg : argType) {
-			ctx.cfg->literals[arg].second.expect(tokens);
+			ctx.cfg->literals[arg].second.expect(tokens, ctx.data);
 		}
 		tokens.expect("(");
 	}
@@ -102,7 +102,7 @@ void expression::readLiteral(tokenizer &tokens, context ctx, std::vector<int> ar
 
 		for (int arg : argType) {
 			if (ctx.cfg->literals[arg].second.found(tokens)) {
-				arguments.push_back({arg, std::shared_ptr<parse::syntax>(ctx.cfg->literals[arg].second.produce(tokens))});
+				arguments.push_back({arg, std::shared_ptr<parse::syntax>(ctx.cfg->literals[arg].second.produce(tokens, ctx.data))});
 				break;
 			}
 		}
@@ -552,7 +552,7 @@ bool expression::is_next(tokenizer &tokens, int i, std::any data) {
 		return true;
 	}
 	for (auto &literal : ctx.cfg->literals) {
-		if (literal.second.is_next(tokens, i)) {
+		if (literal.second.is_next(tokens, i, ctx.data)) {
 			return true;
 		}
 	}

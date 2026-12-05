@@ -27,11 +27,11 @@ struct rvalue : Base {
 	}
 
 	void parse(tokenizer &tokens, std::any data={}) {
-		super::parse(tokens, context(Tag::cfg));
+		super::parse(tokens, context(Tag::cfg, 0, data));
 	}
 
 	static bool is_next(tokenizer &tokens, int i, std::any data={}) {
-		return super::is_next(tokens, i, context(Tag::cfg));
+		return super::is_next(tokens, i, context(Tag::cfg, 0, data));
 	}
 
 	static void register_syntax(tokenizer &tokens) {
@@ -64,11 +64,11 @@ struct lvalue : Base {
 	}
 
 	void parse(tokenizer &tokens, std::any data={}) {
-		super::parse(tokens, context(Tag::cfg, Tag::cfg->lvalueLevel));
+		super::parse(tokens, context(Tag::cfg, Tag::cfg->lvalueLevel, data));
 	}
 
 	static bool is_next(tokenizer &tokens, int i, std::any data={}) {
-		return super::is_next(tokens, i, context(Tag::cfg, Tag::cfg->lvalueLevel));
+		return super::is_next(tokens, i, context(Tag::cfg, Tag::cfg->lvalueLevel, data));
 	}
 
 	static void register_syntax(tokenizer &tokens) {

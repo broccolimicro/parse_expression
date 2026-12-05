@@ -209,9 +209,7 @@ context::context() {
 	cfg = nullptr;
 }
 
-context::context(std::shared_ptr<config> cfg, int level) {
-	this->level = level;
-	this->cfg = cfg;
+context::context(std::shared_ptr<config> cfg, int level, std::any data) : cfg(cfg), level(level), data(data) {
 }
 
 context::~context() {
